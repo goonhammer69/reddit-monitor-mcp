@@ -29,12 +29,14 @@ and they fall back automatically. Public mode reads Reddit's public JSON
 the way a logged-out browser does — no login, no OAuth, no account
 anywhere in the loop.
 
-Two honest limits: a logged-out visitor **cannot see NSFW subreddits**
-(Reddit's 18+ gate requires a logged-in account), and Reddit blocks
-unauthenticated requests from many datacenter/cloud networks, so public
-mode works best from a home connection. The account tools (inbox,
-messages, my-posts, karma, shadowban) always require credentials — there
-is no keyless way to read a mailbox, here or anywhere.
+The honest status (verified August 2026): Reddit now returns 403 to
+unauthenticated `.json` and `.rss` requests even from residential IPs —
+the logged-out programmatic surface is effectively closed platform-wide.
+Public mode remains in the codebase in case that policy relaxes, but as
+of this writing, **all live use of this server requires approved API
+credentials.** The account tools (inbox, messages, my-posts, karma,
+shadowban) always required credentials regardless — there is no keyless
+way to read a mailbox, here or anywhere.
 
 Notes on the clever ones:
 
