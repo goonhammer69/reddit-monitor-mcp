@@ -1,0 +1,9 @@
+# Secrets — never commit these
+.env
+
+# Local artifacts and data
+.venv/
+data/
+__pycache__/
+*.egg-info/
+.pytest_cache/
